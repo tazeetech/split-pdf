@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Split PDF Tool - Toolverse</title>
+    <meta name="description" content="Split PDF files by pages or page ranges. Free online PDF splitter tool.">
+    <meta name="keywords" content="split pdf, pdf splitter, pdf pages, online pdf tool, free tool">
+    
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-37R3LTBXF1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-37R3LTBXF1');
+</script>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header bg-white shadow-sm">
+        <!-- Main Navigation -->
+        <nav class="navbar navbar-expand-lg navbar-light bg-white">
+            <div class="container">
+                <!-- Logo -->
+                <a class="navbar-brand fw-bold text-primary" href="../index.html">
+                    <i class="fas fa-tools me-2"></i>Toolverse
+                </a>
+
+                <!-- Mobile Toggle -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Navigation Menu -->
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav mx-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="../index.html">
+                                <i class="fas fa-home me-1"></i>Home
+                            </a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                                <i class="fas fa-tools me-1"></i>Tools
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="../index.html#image-tools">Image Tools</a></li>
+                                <li><a class="dropdown-item" href="../index.html#seo-tools">SEO Tools</a></li>
+                                <li><a class="dropdown-item" href="../index.html#text-tools">Text Tools</a></li>
+                                <li><a class="dropdown-item" href="../index.html#developer-tools">Developer Tools</a></li>
+                                <li><a class="dropdown-item" href="../index.html#math-tools">Calculators</a></li>
+                                <li><a class="dropdown-item" href="../index.html#unit-tools">Unit Converters</a></li>
+                                <li><a class="dropdown-item" href="../index.html#security-tools">Security Tools</a></li>
+                                <li><a class="dropdown-item" href="../index.html#social-tools">Social Media</a></li>
+                                <li><a class="dropdown-item" href="../index.html#pdf-tools">PDF Tools</a></li>
+                                <li><a class="dropdown-item" href="../index.html#misc-tools">Miscellaneous</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="../about.html">
+                                <i class="fas fa-info-circle me-1"></i>About
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="../contact.html">
+                                <i class="fas fa-envelope me-1"></i>Contact
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Top Ad Banner - Below Menu -->
+        <div class="ad-banner-top" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); border-bottom: 1px solid #dee2e6; padding: 15px 0;">
+            <div class="container">
+                <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7136904617679021"
+     crossorigin="anonymous"></script>
+            <!-- Top Banner 728*90 -->
+            <div style="text-align:center; margin: 10px 0;">
+            <ins class="adsbygoogle" style="display:inline-block;width:728px;height:90px"
+                  data-ad-client="ca-pub-7136904617679021"
+                  data-ad-slot="2083441731"></ins>
+            </div>
+               <script>
+                  (adsbygoogle = window.adsbygoogle || []).push({});
+               </script>
+            </div>
+        </div>
+    </header>
+    
+                   <!-- Main Content -->
+      <main class="container py-4">
+        <!-- Breadcrumb -->
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="../index.html">Home</a></li>
+                <li class="breadcrumb-item"><a href="../index.html#pdf-tools">PDF Tools</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Split PDF Tool</li>
+            </ol>
+        </nav>
+
+        <!-- Tool Header -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <h1 class="h2 mb-3">
+                    <i class="fas fa-file-pdf text-primary me-2"></i>
+                    Split PDF Tool
+                </h1>
+                <p class="text-muted">Split your PDF files by pages or page ranges. Extract specific pages or split into multiple files easily.</p>
+            </div>
+        </div>
+
+        
+
+                                                                       <!-- Main Tool Interface -->
+           <div class="row">
+               <div class="col-lg-8">
+                 <div class="card shadow-lg border-0" style="background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%); border-radius: 20px;">
+                     <div class="card-body p-4">
+                         <h5 class="card-title mb-4 text-primary fw-bold">
+                             <i class="fas fa-upload me-2"></i>
+                             Upload PDF
+                         </h5>
+                         
+                         <!-- File Upload Area -->
+                         <div class="upload-area mb-4" id="uploadArea" style="border: 3px dashed #dee2e6; border-radius: 15px; background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); transition: all 0.3s ease;">
+                             <div class="upload-content text-center p-5">
+                                 <div class="upload-icon mb-3" style="width: 80px; height: 80px; margin: 0 auto; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                     <i class="fas fa-cloud-upload-alt fa-2x text-white"></i>
+                                 </div>
+                                 <h5 class="fw-bold text-dark mb-2">Drop your PDF here</h5>
+                                 <p class="text-muted mb-3">or click to browse</p>
+                                 <input type="file" id="pdfInput" accept=".pdf" class="d-none">
+                                 <button class="btn btn-primary btn-lg px-4 py-2" onclick="document.getElementById('pdfInput').click()" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none; border-radius: 25px; box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);">
+                                     <i class="fas fa-folder-open me-2"></i>
+                                     Choose File
+                                 </button>
+                             </div>
+                         </div>
+
+                                                 <!-- PDF Info -->
+                         <div id="pdfInfo" class="d-none mb-4">
+                             <h6 class="mb-3 fw-bold text-primary">
+                                 <i class="fas fa-info-circle me-2"></i>PDF Information
+                             </h6>
+                             <div class="text-center">
+                                 <div class="pdf-info-container p-3 mb-3" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); border-radius: 15px; border: 2px solid #dee2e6;">
+                                     <div class="pdf-info p-3" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 10px; color: white;">
+                                         <small class="fw-bold" id="pdfInfoText"></small>
+                                     </div>
+                                 </div>
+                             </div>
+                         </div>
+
+                                                 <!-- Split Options -->
+                         <div id="splitOptions" class="d-none">
+                             <h6 class="mb-4 fw-bold text-primary">
+                                 <i class="fas fa-cogs me-2"></i>Split Options
+                             </h6>
+                             
+                             <!-- Split Mode Selection -->
+                             <div class="row mb-4">
+                                 <div class="col-12 mb-3">
+                                     <div class="option-card p-3" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); border-radius: 15px; border: 2px solid #dee2e6;">
+                                         <label class="form-label fw-bold text-dark mb-3">
+                                             <i class="fas fa-sliders-h me-2 text-primary"></i>Split Mode
+                                         </label>
+                                         <div class="btn-group w-100" role="group">
+                                             <input type="radio" class="btn-check" name="splitMode" id="modePages" value="pages" checked>
+                                             <label class="btn btn-outline-primary" for="modePages">Specific Pages</label>
+                                             
+                                             <input type="radio" class="btn-check" name="splitMode" id="modeEveryN" value="every_n">
+                                             <label class="btn btn-outline-primary" for="modeEveryN">Every N Pages</label>
+                                         </div>
+                                     </div>
+                                 </div>
+                             </div>
+
+                             <!-- Specific Pages Mode -->
+                             <div id="pagesMode" class="split-mode-option">
+                                 <div class="row">
+                                     <div class="col-12 mb-4">
+                                         <div class="option-card p-3" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); border-radius: 15px; border: 2px solid #dee2e6;">
+                                             <label for="pageRanges" class="form-label fw-bold text-dark mb-2">
+                                                 <i class="fas fa-list me-2 text-primary"></i>Page Ranges
+                                             </label>
+                                             <input type="text" class="form-control" id="pageRanges" placeholder="e.g., 1,3,5-7,10" style="border-radius: 10px; border: 2px solid #dee2e6;">
+                                             <small class="text-muted d-block mt-2">
+                                                 <i class="fas fa-info-circle me-1"></i>Enter page numbers or ranges (e.g., 1,3,5-7,10)
+                                             </small>
+                                         </div>
+                                     </div>
+                                 </div>
+                                 
+                                 <div class="row">
+                                     <div class="col-12 mb-4">
+                                         <div class="option-card p-3" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); border-radius: 15px; border: 2px solid #dee2e6;">
+                                             <div class="d-flex justify-content-between align-items-center">
+                                                 <label class="form-label fw-bold text-dark mb-0">
+                                                     <i class="fas fa-mouse-pointer me-2 text-primary"></i>Quick Select
+                                                 </label>
+                                                 <button class="btn btn-sm btn-outline-primary" id="selectAllBtn">
+                                                     <i class="fas fa-check-square me-1"></i>Select All
+                                                 </button>
+                                             </div>
+                                             <div id="pageSelector" class="mt-3" style="max-height: 200px; overflow-y: auto; border: 1px solid #dee2e6; border-radius: 10px; padding: 10px;">
+                                                 <!-- Page buttons will be generated here -->
+                                             </div>
+                                         </div>
+                                     </div>
+                                 </div>
+                             </div>
+
+                             <!-- Every N Pages Mode -->
+                             <div id="everyNMode" class="split-mode-option d-none">
+                                 <div class="row">
+                                     <div class="col-12 mb-4">
+                                         <div class="option-card p-3" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); border-radius: 15px; border: 2px solid #dee2e6;">
+                                             <label for="everyNPages" class="form-label fw-bold text-dark mb-2">
+                                                 <i class="fas fa-copy me-2 text-primary"></i>Pages per File
+                                             </label>
+                                             <input type="number" class="form-control" id="everyNPages" placeholder="e.g., 5" min="1" style="border-radius: 10px; border: 2px solid #dee2e6;">
+                                             <small class="text-muted d-block mt-2">
+                                                 <i class="fas fa-info-circle me-1"></i>Split PDF into files with this many pages each
+                                             </small>
+                                         </div>
+                                     </div>
+                                 </div>
+                             </div>
+
+                             <!-- Split Button -->
+                             <div class="text-center mt-4">
+                                 <button class="btn btn-success btn-lg px-5 py-3 me-3" id="splitBtn" onclick="splitPDF()" style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%); border: none; border-radius: 30px; box-shadow: 0 6px 20px rgba(40, 167, 69, 0.4); font-size: 1.1rem; font-weight: bold;">
+                                     <i class="fas fa-cut me-2"></i>
+                                     Split PDF
+                                 </button>
+                                 <button class="btn btn-outline-secondary btn-lg px-4 py-3" onclick="resetSplitter()" 
+                                         style="border-radius: 25px; border: 2px solid #6c757d;">
+                                     <i class="fas fa-redo me-2"></i>
+                                     Reset
+                                 </button>
+                             </div>
+                        </div>
+
+                                                 <!-- Result Section -->
+                         <div id="resultSection" class="d-none mt-4">
+                             <h6 class="mb-4 fw-bold text-success">
+                                 <i class="fas fa-check-circle me-2"></i>Split Complete
+                             </h6>
+                             <div class="text-center">
+                                 <div class="result-container mb-4" style="background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%); border-radius: 15px; padding: 25px; border: 3px solid #28a745;">
+                                     <i class="fas fa-file-pdf fa-4x text-danger mb-3"></i>
+                                     <div class="result-info p-3 mb-3" style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%); border-radius: 10px; color: white;">
+                                         <small class="fw-bold" id="resultInfo"></small>
+                                     </div>
+                                     <div class="btn-group" role="group" style="gap: 10px;">
+                                         <a href="#" id="downloadBtn" class="btn btn-primary btn-lg px-4" style="background: linear-gradient(135deg, #007bff 0%, #0056b3 100%); border: none; border-radius: 25px; box-shadow: 0 4px 15px rgba(0, 123, 255, 0.4);">
+                                             <i class="fas fa-download me-2"></i>
+                                             Download Split Files
+                                         </a>
+                                     </div>
+                                 </div>
+                             </div>
+                         </div>
+
+                                                 <!-- Loading Section -->
+                         <div id="loadingSection" class="d-none mt-4">
+                             <div class="text-center">
+                                 <div class="spinner-border text-primary mb-3" role="status" style="width: 3rem; height: 3rem;">
+                                     <span class="visually-hidden">Loading...</span>
+                                 </div>
+                                 <p class="text-muted">Splitting your PDF file...</p>
+                             </div>
+                         </div>
+
+                                                 <!-- Error Section -->
+                         <div id="errorSection" class="d-none mt-4">
+                             <div class="alert alert-danger border-0" role="alert">
+                                 <i class="fas fa-exclamation-triangle me-2"></i>
+                                 <strong>Error:</strong> <span id="errorText"></span>
+                             </div>
+                         </div>
+                    </div>
+                </div>
+            </div>
+
+                                                   <!-- Sidebar -->
+              <div class="col-lg-4">
+                <!-- Ad Section -->
+                <div class="ad-section mb-4">
+                    <div class="ad-placeholder">
+                        <div class="ad-content">
+                            <span class="text-muted">Advertisement Space</span>
+                            <div class="ad-size">300x250</div>
+                        </div>
+                    </div>
+                </div>
+
+                                 <!-- Features -->
+                 <div class="card shadow-lg border-0 mb-4" style="background: linear-gradient(135deg, #fff9c4 0%, #fff59d 100%); border-radius: 20px;">
+                     <div class="card-body p-4">
+                         <h6 class="card-title fw-bold text-dark mb-3">
+                             <i class="fas fa-star text-warning me-2"></i>
+                             Features
+                         </h6>
+                         <ul class="list-unstyled mb-0">
+                             <li class="mb-3 p-2" style="background: rgba(255,255,255,0.7); border-radius: 10px;"><i class="fas fa-check text-success me-2"></i>Split by specific pages</li>
+                             <li class="mb-3 p-2" style="background: rgba(255,255,255,0.7); border-radius: 10px;"><i class="fas fa-check text-success me-2"></i>Split every N pages</li>
+                             <li class="mb-3 p-2" style="background: rgba(255,255,255,0.7); border-radius: 10px;"><i class="fas fa-check text-success me-2"></i>Page range selection</li>
+                             <li class="mb-3 p-2" style="background: rgba(255,255,255,0.7); border-radius: 10px;"><i class="fas fa-check text-success me-2"></i>Multiple output formats</li>
+                             <li class="mb-0 p-2" style="background: rgba(255,255,255,0.7); border-radius: 10px;"><i class="fas fa-check text-success me-2"></i>Instant download</li>
+                         </ul>
+                     </div>
+                 </div>
+
+                                 <!-- Usage Guide -->
+                 <div class="card shadow-lg border-0 mb-4" style="background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); border-radius: 20px;">
+                     <div class="card-body p-4">
+                         <h6 class="card-title fw-bold text-dark mb-3">
+                             <i class="fas fa-info-circle text-info me-2"></i>
+                             Usage Guide
+                         </h6>
+                         <div class="mb-3 p-2" style="background: rgba(255,255,255,0.7); border-radius: 10px;">
+                             <small class="text-dark fw-bold">Specific Pages: Enter page numbers like 1,3,5-7,10</small>
+                         </div>
+                         <div class="mb-3 p-2" style="background: rgba(255,255,255,0.7); border-radius: 10px;">
+                             <small class="text-dark fw-bold">Every N Pages: Split into files with N pages each</small>
+                         </div>
+                         <div class="mb-3 p-2" style="background: rgba(255,255,255,0.7); border-radius: 10px;">
+                             <small class="text-dark fw-bold">Page Ranges: Use dash for ranges (e.g., 1-5)</small>
+                         </div>
+                         <div class="mb-0 p-2" style="background: rgba(255,255,255,0.7); border-radius: 10px;">
+                             <small class="text-dark fw-bold">Multiple files are downloaded as ZIP</small>
+                         </div>
+                     </div>
+                 </div>
+
+                                 <!-- Supported Formats -->
+                 <div class="card shadow-lg border-0" style="background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%); border-radius: 20px;">
+                     <div class="card-body p-4">
+                         <h6 class="card-title fw-bold text-dark mb-3">
+                             <i class="fas fa-file-pdf text-info me-2"></i>
+                             Supported Formats
+                         </h6>
+                         <div class="row text-center">
+                             <div class="col-12 mb-3">
+                                 <div class="format-badge p-2 rounded" style="background: rgba(255,255,255,0.8); border: 2px solid #9c27b0;">
+                                     <small class="text-dark fw-bold">PDF</small>
+                                 </div>
+                             </div>
+                         </div>
+                         <div class="mt-3">
+                             <small class="text-muted">Maximum file size: 50MB</small>
+                         </div>
+                     </div>
+                 </div>
+            </div>
+        </div>
+    </main>
+
+        <!-- Bottom Ad Banner -->
+    <div class="ad-banner-bottom bg-light py-4" style="margin-bottom: 2rem;">
+  <div class="container text-center">
+    <!-- Do NOT reload the adsbygoogle.js script again -->
+    <!-- Bottom Banner 728x90 -->
+    <ins class="adsbygoogle"
+         style="display:inline-block;width:728px;height:90px"
+         data-ad-client="ca-pub-7136904617679021"
+         data-ad-slot="7159055895"></ins>
+    <script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+  </div>
+</div>
+
+     <!-- Main Footer -->
+     <footer class="footer bg-dark text-white py-5">
+         <div class="container">
+             <div class="row">
+                 <!-- Company Info -->
+                 <div class="col-lg-4 mb-4">
+                     <h5 class="text-primary mb-3">
+                         <i class="fas fa-tools me-2"></i>Toolverse
+                     </h5>
+                     <p class="text-muted">
+                         Your one-stop destination for 200+ free online tools. From image converters to calculators, 
+                         we provide everything you need to get things done efficiently.
+                     </p>
+                     <div class="social-links">
+                         <a href="#" class="text-white me-3"><i class="fab fa-facebook-f"></i></a>
+                         <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+                         <a href="#" class="text-white me-3"><i class="fab fa-linkedin-in"></i></a>
+                         <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+                         <a href="#" class="text-white"><i class="fab fa-youtube"></i></a>
+                     </div>
+                 </div>
+
+                 <!-- Quick Links -->
+                 <div class="col-lg-2 col-md-6 mb-4">
+                     <h6 class="text-primary mb-3">Quick Links</h6>
+                     <ul class="list-unstyled">
+                         <li><a href="/" class="text-muted text-decoration-none">Home</a></li>
+                         <li><a href="/about.html" class="text-muted text-decoration-none">About</a></li>
+                         <li><a href="/contact.html" class="text-muted text-decoration-none">Contact</a></li>
+                         <li><a href="/privacy.html" class="text-muted text-decoration-none">Privacy Policy</a></li>
+                         <li><a href="/terms.html" class="text-muted text-decoration-none">Terms of Service</a></li>
+                     </ul>
+                 </div>
+
+                 <!-- Tool Categories -->
+                 <div class="col-lg-3 col-md-6 mb-4">
+                     <h6 class="text-primary mb-3">Tool Categories</h6>
+                     <ul class="list-unstyled">
+                         <li><a href="/#image-tools" class="text-muted text-decoration-none">Image Tools</a></li>
+                         <li><a href="/#seo-tools" class="text-muted text-decoration-none">SEO Tools</a></li>
+                         <li><a href="/#text-tools" class="text-muted text-decoration-none">Text Tools</a></li>
+                         <li><a href="/#developer-tools" class="text-muted text-decoration-none">Developer Tools</a></li>
+                         <li><a href="/#math-tools" class="text-muted text-decoration-none">Calculators</a></li>
+                     </ul>
+                 </div>
+
+                 <!-- Contact Info -->
+                 <div class="col-lg-3 col-md-6 mb-4">
+                     <h6 class="text-primary mb-3">Contact Info</h6>
+                     <ul class="list-unstyled text-muted">
+                         <li><i class="fas fa-envelope me-2"></i>tazeetech@gmail.com</li>
+                         <li><i class="fas fa-phone me-2"></i>+1 (555) 123-4567</li>
+                         <li><i class="fas fa-map-marker-alt me-2"></i>123 Tool Street, Tech City</li>
+                     </ul>
+                 </div>
+             </div>
+
+             <!-- Bottom Footer -->
+             <hr class="my-4">
+             <div class="row align-items-center">
+                 <div class="col-md-6">
+                     <p class="mb-0 text-muted">
+                         &copy; 2024 <span class="text-primary">Toolverse</span>. All rights reserved.
+                     </p>
+                 </div>
+                 <div class="col-md-6 text-md-end">
+                     <p class="mb-0 text-muted">
+                         Made with <i class="fas fa-heart text-danger"></i> for the community
+                     </p>
+                 </div>
+             </div>
+         </div>
+     </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
+
+
+
